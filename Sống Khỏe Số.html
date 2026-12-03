@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sống Khỏe Số</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1A0640;--panel:#2A0C5E;--violet:#5E00C8;--lime:#E4FF3D;--red:#FF3B4E;--ink:#FFFFFF;--mute:#B9A6E0;--line:#41207F;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+h1,h2,h3,p{margin:0}.mute{color:var(--mute);font-size:14px}
+.logo{font-weight:900;font-size:18px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--lime);display:inline-block}
+.hero{background:var(--violet);border-radius:28px;padding:20px 18px 22px;margin-top:14px;text-align:center;position:relative;overflow:hidden}
+.hero h1{font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.8px;margin:6px 0 2px}
+#eye{width:100%;max-width:340px;display:block;margin:6px auto 0}
+.time{font-size:68px;font-weight:900;letter-spacing:-2px;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
+.fat{height:12px;border-radius:8px;background:#00000040;max-width:300px;margin:14px auto 6px;overflow:hidden}
+.fat i{display:block;height:100%;width:0;background:var(--lime);border-radius:8px;transition:background .4s}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:13px 22px;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.go{background:var(--lime);color:#1A0640;font-size:17px}.ghost{background:#ffffff22;color:#fff}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.card{background:var(--panel);border-radius:24px;padding:18px;margin-top:14px}
+.card h2{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.body{display:flex;align-items:center;gap:16px;margin-top:12px}
+.spine{display:flex;flex-direction:column-reverse;gap:4px;width:44px}
+.spine b{height:12px;border-radius:6px;background:var(--line)}.spine b.on{background:var(--red)}
+.num{font-size:44px;font-weight:900;letter-spacing:-1.5px;line-height:1;font-variant-numeric:tabular-nums}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.trio div{background:var(--bg);border-radius:18px;padding:14px 8px;text-align:center}
+.trio b{display:block;font-size:34px;font-weight:900;line-height:1.1}
+.trio .p b{color:var(--lime)}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
+.dots span{aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px;color:var(--mute)}
+.dots .ok{background:var(--lime);color:#1A0640;font-weight:800}.dots .now{outline:3px solid var(--red);outline-offset:2px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{padding:7px 12px;border-radius:20px;font-size:13px;background:var(--bg);color:var(--mute)}
+.badge.on{background:var(--red);color:#fff;font-weight:800}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:12px}
+.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;color:var(--mute);gap:3px}
+.bars i{display:block;width:100%;border-radius:8px;background:var(--violet);min-height:4px}.bars .t i{background:var(--lime)}
+.lb{display:flex;align-items:center;gap:10px;padding:9px 0}.lb em{font-style:normal;font-weight:900;width:20px}
+.lb .nm{width:62px;font-weight:600}.lb .bar{flex:1;height:14px;border-radius:8px;background:var(--bg);overflow:hidden}
+.lb .bar i{display:block;height:100%;background:var(--violet);border-radius:8px}.lb.me .bar i{background:var(--lime)}.lb.me .nm{color:var(--lime)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sw:first-of-type{border-top:0}input[type=checkbox]{width:44px;height:26px;accent-color:var(--lime);flex:none}
+input[type=text]{width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:#fff;font:inherit;margin-top:10px}
+.hide{display:none!important}
+#ov{position:fixed;inset:0;z-index:9;background:var(--violet);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px;overflow:auto}
+#ov .big{font-size:140px;font-weight:900;line-height:1;color:var(--lime);letter-spacing:-5px;font-variant-numeric:tabular-nums}
+#ov h1{font-size:34px;font-weight:900;letter-spacing:-1px}#ov ol{text-align:left;max-width:360px;padding-left:22px;margin:0;font-size:17px}
+.far{width:130px;height:130px;border-radius:50%;border:3px solid #ffffff55;animation:rg 2s ease-out infinite}
+@keyframes rg{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.far{animation:none}}
+.foot{text-align:center;margin-top:22px}
+.quote{background:var(--violet)}
+.qt{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.4px;margin:12px 0 4px;min-height:96px}
+.qt.pop{animation:pp .35s ease-out}
+@keyframes pp{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qt.pop{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="logo"><i></i>Sống Khỏe Số</div>
+
+<section class="hero">
+  <p class="mute" style="color:#E4D4FF">Nhắc nghỉ mắt 20-20-20</p>
+  <h1 id="hl">Mắt bạn đang khỏe</h1>
+  <svg id="eye" viewBox="0 0 240 130" aria-label="Con mắt thay đổi theo độ mỏi của bạn">
+    <defs><clipPath id="cl"><path d="M10 65 Q120 -20 230 65 Q120 150 10 65Z"/></clipPath></defs>
+    <path d="M10 65 Q120 -20 230 65 Q120 150 10 65Z" fill="#fff"/>
+    <g clip-path="url(#cl)">
+      <g id="iris"><circle r="44" fill="#E4FF3D" cx="120" cy="65"/><circle r="44" fill="none" stroke="#1A0640" stroke-width="3" cx="120" cy="65"/>
+        <circle id="pup" r="20" fill="#1A0640" cx="120" cy="65"/><circle r="7" fill="#fff" cx="108" cy="53"/></g>
+      <rect id="lid" x="0" y="-10" width="240" height="0" fill="#5E00C8"/>
+      <path id="lidEdge" d="M0 0Q120 0 240 0" stroke="#1A0640" stroke-width="3" fill="none"/>
+    </g>
+    <path d="M10 65 Q120 -20 230 65 Q120 150 10 65Z" fill="none" stroke="#1A0640" stroke-width="5"/>
+  </svg>
+  <div class="time" id="t1">20:00</div>
+  <div class="fat" role="progressbar" aria-label="Độ mỏi của mắt"><i id="fb"></i></div>
+  <p class="mute" id="s1" style="color:#E4D4FF">Nhấn bắt đầu khi bạn học hoặc dùng máy</p>
+  <div class="row"><button class="go" id="b1">Bắt đầu</button><button class="ghost" id="n1">Nghỉ mắt ngay</button></div>
+</section>
+
+<section class="card">
+  <h2>Cơ thể</h2><p class="mute">Ngồi lâu quá 45 phút sẽ đầy thanh này. Đứng dậy để xả.</p>
+  <div class="body">
+    <div class="spine" id="spine"></div>
+    <div style="flex:1"><div class="num" id="t2">45:00</div><p class="mute" id="s2">Đang tạm dừng</p></div>
+    <div class="row" style="flex-direction:column;margin:0"><button class="go" id="b2">Bắt đầu</button><button class="ghost" id="n2">Vận động</button></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Hôm nay</h2>
+  <div class="trio"><div><b id="sE">0</b><span class="mute">nghỉ mắt</span></div><div><b id="sM">0</b><span class="mute">vận động</span></div><div class="p"><b id="sP">0</b><span class="mute">điểm</span></div></div>
+  <p class="mute" id="goal" style="margin-top:12px"></p>
+  <div class="bars" id="bars"></div>
+</section>
+
+<section class="card">
+  <h2>Thử thách 21 ngày</h2>
+  <p class="mute">Ngày đạt: nghỉ mắt ít nhất 3 lần và vận động ít nhất 1 bài. Chuỗi hiện tại: <b style="color:var(--lime)" id="streak">0</b> ngày</p>
+  <div class="dots" id="grid"></div><div class="badges" id="badges"></div>
+</section>
+
+<section class="card quote">
+  <h2>Câu động lực</h2>
+  <p class="qt" id="qt" aria-live="polite">Nhấn nút bên dưới để nhận một câu cho hôm nay.</p>
+  <div class="row" style="justify-content:flex-start"><button class="go" id="qb">Cho mình một câu</button><button class="ghost hide" id="qc">Sao chép</button></div>
+</section>
+
+<section class="card">
+  <h2>Cài đặt</h2>
+  <label class="sw"><span>Chế độ im lặng<br><span class="mute">Tạm dừng nhắc khi học hoặc thi</span></span><input type="checkbox" id="quiet"></label>
+  <label class="sw"><span>Chạy thử nhanh<br><span class="mute">20 phút thành 20 giây</span></span><input type="checkbox" id="demo"></label>
+  <label class="sw"><span>Âm báo</span><input type="checkbox" id="sound"></label>
+</section>
+<div class="foot"><button class="ghost" id="reset">Xóa dữ liệu trên máy này</button></div>
+</main>
+<div id="ov" class="hide" role="dialog" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var S={days:{},quiet:false,demo:false,sound:true,cls:''};
+try{var raw=localStorage.getItem('skso2');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem('skso2',JSON.stringify(S))}catch(e){}}
+function key(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function day(k){return S.days[k]||{e:0,m:0}}
+function pts(d){return d.e+3*d.m}function ok(d){return d.e>=3&&d.m>=1}
+var EX=[
+ {n:'Vươn vai và xoay cổ',s:['Đứng thẳng, hai tay đan nhau đưa lên cao','Nghiêng sang trái, sang phải, mỗi bên 10 giây','Xoay cổ chậm 5 vòng mỗi chiều','Xoay hai vai ra sau 10 lần']},
+ {n:'Giãn cổ tay và lưng',s:['Duỗi thẳng tay, kéo các ngón về phía người 15 giây','Đổi tay','Đặt tay lên hông, ưỡn nhẹ lưng 10 giây','Cúi người chạm mũi chân 15 giây']},
+ {n:'Đứng lên ngồi xuống',s:['Đứng lên khỏi ghế rồi ngồi xuống chậm, làm 10 lần','Nghỉ 15 giây','Nâng gót chân 15 lần','Uống vài ngụm nước']}];
+var cfg=function(){return S.demo?{eye:20,mv:30,look:5,ex:10}:{eye:1200,mv:2700,look:20,ex:120}};
+var T={eye:{end:0,run:false,left:1200},mv:{end:0,run:false,left:2700}};
+var busy=false;
+function total(k){return k==='eye'?cfg().eye:cfg().mv}
+function leftOf(k){var t=T[k];return t.run?(t.end-Date.now())/1000:t.left}
+function fmt(s){s=Math.max(0,Math.ceil(s));var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function beep(){if(!S.sound)return;try{var c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=660;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.25)}catch(e){}}
+
+/* mắt */
+var mx=0,my=0,blink=0;
+document.addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2},{passive:true});
+function drawEye(f){
+ var lid=8+f*46,wob=Math.sin(Date.now()/900)*(f*3);
+ $('lid').setAttribute('height',lid+wob+10);
+ $('lidEdge').setAttribute('d','M0 '+(lid+wob)+'Q120 '+(lid+wob+10+f*10)+' 240 '+(lid+wob));
+ if(Date.now()>blink){blink=Date.now()+2500+Math.random()*3500;$('lid').setAttribute('height',140)}
+ $('iris').setAttribute('transform','translate('+(mx*14)+','+(my*8+f*8)+')');
+ $('pup').setAttribute('r',20-f*6);
+ var hl=f<.4?'Mắt bạn đang khỏe':(f<.8?'Mắt bắt đầu mỏi':'Mắt cần nghỉ ngay');
+ if($('hl').textContent!==hl)$('hl').textContent=hl;
+ $('fb').style.width=(f*100)+'%';$('fb').style.background=f<.6?'#E4FF3D':'#FF3B4E';
+}
+function render(){
+ var l1=leftOf('eye'),l2=leftOf('mv'),f1=1-Math.max(0,l1)/total('eye'),f2=1-Math.max(0,l2)/total('mv');
+ $('t1').textContent=fmt(l1);$('t2').textContent=fmt(l2);
+ $('s1').textContent=S.quiet?'Đang im lặng':(T.eye.run?'Mắt đang làm việc, đồng hồ đang đếm':'Đang tạm dừng. Nhấn bắt đầu khi học hoặc dùng máy');
+ $('s2').textContent=S.quiet?'Đang im lặng':(T.mv.run?'Đang đếm':'Đang tạm dừng');
+ $('b1').textContent=T.eye.run?'Tạm dừng':'Bắt đầu';$('b2').textContent=T.mv.run?'Tạm dừng':'Bắt đầu';
+ var n=Math.round(f2*10),sp=$('spine').children;for(var i=0;i<sp.length;i++)sp[i].className=i<n?'on':'';
+ drawEye(f1);
+}
+var sp='';for(var i=0;i<10;i++)sp+='<b></b>';$('spine').innerHTML=sp;
+
+function toggle(k){if(S.quiet)return;var t=T[k];if(t.run){t.left=(t.end-Date.now())/1000;t.run=false}else{t.end=Date.now()+t.left*1000;t.run=true}render()}
+function resetT(k){T[k].left=total(k);T[k].run=true;T[k].end=Date.now()+T[k].left*1000}
+function overlay(h){var o=$('ov');o.innerHTML=h;o.classList.remove('hide');busy=true}
+function closeOv(){$('ov').classList.add('hide');busy=false;render()}
+function log(f){var k=key(),d=day(k);d[f]++;S.days[k]=d;save();stats()}
+function runBreak(kind){
+ if(busy)return;beep();var eye=kind==='e',n=eye?cfg().look:cfg().ex,ex=EX[Math.floor(Math.random()*EX.length)];
+ overlay(eye?'<h1>Nhìn ra xa</h1><div class="far"></div><p>Nhìn vật cách ít nhất 6 m, ví dụ ngoài cửa sổ. Chớp mắt chậm.</p><div class="big" id="cd">'+n+'</div><button class="ghost" id="skip">Bỏ qua</button>'
+  :'<h1>'+ex.n+'</h1><ol>'+ex.s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="big" id="cd" style="font-size:90px">'+fmt(n)+'</div><button class="ghost" id="skip">Bỏ qua</button>');
+ var end=Date.now()+n*1000,k=eye?'eye':'mv';
+ $('skip').onclick=function(){clearInterval(iv);closeOv();resetT(k)};
+ var iv=setInterval(function(){var l=Math.ceil((end-Date.now())/1000);$('cd').textContent=eye?Math.max(l,0):fmt(l);
+  if(l<=0){clearInterval(iv);beep();overlay('<h1>'+(eye?'Mắt đã được nghỉ!':'Cơ thể đã được nghỉ!')+'</h1><p>Ghi nhận để tính điểm cho bạn và lớp.</p><button class="go" id="done">Ghi nhận</button>');
+   $('done').onclick=function(){log(eye?'e':'m');closeOv();resetT(k)}}},250);
+}
+setInterval(function(){
+ if(!busy&&!S.quiet){
+  if(T.eye.run&&Date.now()>=T.eye.end){T.eye.run=false;T.eye.left=0;runBreak('e')}
+  else if(T.mv.run&&Date.now()>=T.mv.end){T.mv.run=false;T.mv.left=0;runBreak('m')}}
+ render()},100);
+$('b1').onclick=function(){toggle('eye')};$('b2').onclick=function(){toggle('mv')};
+$('n1').onclick=function(){runBreak('e')};$('n2').onclick=function(){runBreak('m')};
+
+$('quiet').checked=S.quiet;$('demo').checked=S.demo;$('sound').checked=S.sound;
+$('quiet').onchange=function(){S.quiet=this.checked;if(S.quiet)['eye','mv'].forEach(function(k){if(T[k].run){T[k].left=(T[k].end-Date.now())/1000;T[k].run=false}});save()};
+$('demo').onchange=function(){S.demo=this.checked;['eye','mv'].forEach(function(k){T[k].run=false;T[k].left=total(k)});save()};
+$('sound').onchange=function(){S.sound=this.checked;save()};
+
+function streak(){var n=0,d=new Date();if(!ok(day(key(d))))d.setDate(d.getDate()-1);while(ok(day(key(d)))){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){
+ var t=day(key()),i;$('sE').textContent=t.e;$('sM').textContent=t.m;$('sP').textContent=pts(t);
+ $('goal').textContent=ok(t)?'Bạn đã đạt mục tiêu hôm nay. Giỏi lắm!':'Mục tiêu hôm nay: còn '+Math.max(0,3-t.e)+' lần nghỉ mắt và '+Math.max(0,1-t.m)+' bài vận động.';
+ var nm=['CN','T2','T3','T4','T5','T6','T7'],a=[],m=1,wk=0;
+ for(i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var p=pts(day(key(d)));a.push([nm[d.getDay()],p,i===0]);m=Math.max(m,p);wk+=p}
+ $('bars').innerHTML=a.map(function(x){return '<div class="'+(x[2]?'t':'')+'"><span>'+x[1]+'</span><i style="height:'+Math.round(x[1]/m*72)+'%"></i><span>'+x[0]+'</span></div>'}).join('');
+ var sk=streak(),g='';$('streak').textContent=sk;
+ for(i=20;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);g+='<span class="'+(ok(day(key(dd)))?'ok':'')+(i===0?' now':'')+'">'+dd.getDate()+'</span>'}
+ $('grid').innerHTML=g;
+ var all=Object.keys(S.days).reduce(function(s,k){return s+S.days[k].m},0);
+ var bd=[['Khởi động',all>=1||sk>=1],['3 ngày liên tiếp',sk>=3],['7 ngày liên tiếp',sk>=7],['21 ngày: thói quen mới',sk>=21],['10 bài vận động',all>=10]];
+ $('badges').innerHTML=bd.map(function(b){return '<span class="badge '+(b[1]?'on':'')+'">'+b[0]+'</span>'}).join('');
+}
+$('reset').onclick=function(){if(confirm('Xóa toàn bộ dữ liệu trên máy này?')){S.days={};save();stats()}};
+var Q=['Mỗi lần bạn đứng dậy khỏi ghế là một lần bạn chọn cho cơ thể mình.','Thói quen nhỏ lặp lại mỗi ngày sẽ thắng ý chí lớn chỉ dùng một lần.','Đôi mắt chỉ có một đôi. Hãy cho chúng nghỉ 20 giây thay vì bắt chúng chịu cả ngày.','Không cần hoàn hảo, chỉ cần quay lại vào ngày hôm sau.','Điện thoại là công cụ của bạn. Đừng để bạn thành công cụ của nó.','Một giấc ngủ ngon là bài ôn tập hiệu quả nhất trước kỳ thi.','Bạn không cần bỏ công nghệ, chỉ cần làm chủ nó.','Hôm nay mệt một chút cũng được, miễn là bạn vẫn chăm sóc bản thân.','Đi bộ 5 phút hôm nay còn hơn kế hoạch chạy marathon mãi chưa bắt đầu.','Khi thấy quá tải, hãy đặt máy xuống và hít một hơi thật sâu.','Kết nối thật nằm ở ánh mắt của bạn bè, không nằm ở số lượt thích.','Chuỗi ngày dài nào cũng bắt đầu từ ngày đầu tiên. Hôm nay là ngày đó.','Bỏ lỡ một ngày không phải thất bại. Bỏ cuộc mới là.','Cơ thể khỏe là nền móng cho mọi ước mơ của bạn.','Chậm lại một chút để đi xa hơn.','Mỗi lần nghỉ mắt, bạn đang đầu tư cho chính mình của năm năm sau.','Hãy tử tế với bản thân như cách bạn tử tế với bạn thân.','Thay đổi lớn bắt đầu từ việc đặt điện thoại xuống đúng lúc.','Uống một ly nước, vươn vai một cái, rồi bạn lại sẵn sàng.','Lan tỏa thói quen tốt: rủ một người bạn cùng nghỉ mắt với bạn hôm nay.'];
+var lastQ=-1;
+$('qb').onclick=function(){var i;do{i=Math.floor(Math.random()*Q.length)}while(i===lastQ);lastQ=i;var el=$('qt');el.textContent='“'+Q[i]+'”';el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');$('qb').textContent='Câu khác';$('qc').classList.remove('hide');$('qc').textContent='Sao chép'};
+$('qc').onclick=function(){try{navigator.clipboard.writeText(Q[lastQ]).then(function(){$('qc').textContent='Đã sao chép'},function(){$('qc').textContent='Không sao chép được'})}catch(e){$('qc').textContent='Không sao chép được'}};
+stats();render();
+})();
+</script>
+</body>
+</html>
